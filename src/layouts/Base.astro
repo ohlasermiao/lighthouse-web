@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import HkNotice from '../components/HkNotice.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -34,6 +35,7 @@ const { title, description = 'Lighthouse Club — 面向全球华人的会员制
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <HkNotice />
   <Header routeKey={routeKey} />
   <main id="main">
     <slot />

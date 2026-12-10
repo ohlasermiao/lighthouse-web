@@ -1,0 +1,46 @@
+---
+// 香港会员中心迁移提示条(hk-60,Ethan 2026-12-10 定)
+// 只加提示+链接,不做任何自动跳转(无 meta refresh、无 JS 跳转)。
+// 显示由构建常量 __JP_HK_NOTICE__ 控制:构建时环境变量 JP_HK_NOTICE=on 才显示,默认关。
+// 见 astro.config.mjs 的 vite.define。
+import { getLangFromUrl } from '../i18n/ui';
+
+declare const __JP_HK_NOTICE__: boolean;
+const enabled = __JP_HK_NOTICE__;
+const lang = getLangFromUrl(Astro.url);
+const href = lang === 'en'
+  ? 'https://lighthouse.fortuna-virtu.com/en/my/'
+  : 'https://lighthouse.fortuna-virtu.com/my/';
+---
+{enabled && (
+  <div class="hk-notice" role="region" aria-label={lang === 'en' ? 'Important notice' : '重要通知'} data-hk-notice="on">
+    <div class="container hk-notice-inner">
+      {lang === 'en' ? (
+        <p>Membership services have moved to the <strong>Hong Kong Member Center</strong> (operated by FortunaVirtu Limited). For renewals and other membership procedures, please visit:{' '}<a href={href} target="_blank" rel="noopener noreferrer">lighthouse.fortuna-virtu.com/en/my/ ↗</a>. This site will close on <strong>January 15, 2027</strong>.</p>
+      ) : (
+        <p>会员服务已迁移至<strong>香港会员中心</strong>（由 FortunaVirtu Limited 运营）。续费与会员手续请前往：<a href={href} target="_blank" rel="noopener noreferrer">lighthouse.fortuna-virtu.com/my/ ↗</a>。本站将于 <strong>2027 年 1 月 15 日</strong>停止服务。</p>
+      )}
+    </div>
+  </div>
+)}
+
+<style>
+  .hk-notice {
+    background: #1a2650;
+    border-bottom: 1px solid rgba(255, 195, 107, .35);
+    color: var(--moon);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+  }
+  .hk-notice-inner { padding-top: 10px; padding-bottom: 10px; }
+  .hk-notice p { margin: 0; }
+  .hk-notice strong { color: var(--gold-soft); font-weight: 700; }
+  .hk-notice a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .hk-notice a:hover { color: var(--gold-soft); }
+</style>
